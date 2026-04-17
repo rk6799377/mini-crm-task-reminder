@@ -1,0 +1,421 @@
+// base_url = http://localhost/task/crm-api/public/api
+// token = 1|60P7xdy3PjGiyZXFfDfllZdC6Jwzodp2gDP6pm6579a54d72
+
+{
+  "info": {
+    "_postman_id": "226d721b-d327-4dbb-af3e-ee842e0df28f",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "17439750"
+  },
+  "item": [
+    {
+      "name": "register",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Demo",
+              "type": "text",
+              "uuid": "936fae9b-7f4d-4cba-8225-8fc8508c5826"
+            },
+            {
+              "key": "email",
+              "value": "demo@gmail.com",
+              "type": "text",
+              "uuid": "0b96b376-1e53-4837-ac04-2aa65c9a13db"
+            },
+            {
+              "key": "password",
+              "value": "12345678",
+              "type": "text",
+              "uuid": "846b188c-402c-4041-8fbf-0410c3deded1"
+            },
+            {
+              "key": "role",
+              "value": "user",
+              "type": "text",
+              "uuid": "2e056156-ecba-4582-8db0-f88c88a37831"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/register",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "email",
+              "value": "rk6799377@gmail.com",
+              "type": "text",
+              "uuid": "0b96b376-1e53-4837-ac04-2aa65c9a13db"
+            },
+            {
+              "key": "password",
+              "value": "12345678",
+              "type": "text",
+              "uuid": "846b188c-402c-4041-8fbf-0410c3deded1"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "leads",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": " name",
+              "value": "Demo22",
+              "type": "text",
+              "uuid": "936fae9b-7f4d-4cba-8225-8fc8508c5826"
+            },
+            {
+              "key": "email",
+              "value": "demo22@gmail.com",
+              "type": "text",
+              "uuid": "0b96b376-1e53-4837-ac04-2aa65c9a13db"
+            },
+            {
+              "key": "phone",
+              "value": "1234567890",
+              "type": "text",
+              "uuid": "846b188c-402c-4041-8fbf-0410c3deded1"
+            },
+            {
+              "key": "status",
+              "value": "new",
+              "type": "text",
+              "uuid": "2e056156-ecba-4582-8db0-f88c88a37831"
+            },
+            {
+              "key": "assigned_to",
+              "value": "2",
+              "type": "text",
+              "uuid": "c61e8b00-3eda-4c22-bada-a711b1afa8ad"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/leads",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "leads"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update_lead",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "status",
+              "value": "qualified",
+              "type": "text",
+              "uuid": "2e056156-ecba-4582-8db0-f88c88a37831"
+            },
+            {
+              "key": "name",
+              "value": "demo123",
+              "type": "text",
+              "uuid": "eed694b1-fd85-44d4-8dfb-2f018f8b7975"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/leads/3?_method=PUT",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "leads",
+            "3"
+          ],
+          "query": [
+            {
+              "key": "_method",
+              "value": "PUT"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get_leads",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": []
+        },
+        "url": {
+          "raw": "{{base_url}}/leads?status=new",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "leads"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "new"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete_lead",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": []
+        },
+        "url": {
+          "raw": "{{base_url}}/leads/3?_method=DELETE",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "leads",
+            "3"
+          ],
+          "query": [
+            {
+              "key": "_method",
+              "value": "DELETE"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create_task",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "lead_id",
+              "value": "2",
+              "type": "text",
+              "uuid": "e1a09301-2aa4-4803-8bdd-f3638e943a97"
+            },
+            {
+              "key": "title",
+              "value": "Call Client",
+              "type": "text",
+              "uuid": "c49f55cb-bf20-45fe-a17f-5669bb22703d"
+            },
+            {
+              "key": "description",
+              "value": "Follow up meeting",
+              "type": "text",
+              "uuid": "22c77509-8e1a-4d04-a91a-f36a2cdbfabe"
+            },
+            {
+              "key": "due_date",
+              "value": "2026-04-20",
+              "type": "text",
+              "uuid": "1fe94af8-baa8-4e94-86ac-1a2ec48ea0a2"
+            },
+            {
+              "key": "priority",
+              "value": "high",
+              "type": "text",
+              "uuid": "e6ea0b3a-ede1-49f3-b9a1-54ed212538b7"
+            },
+            {
+              "key": "assigned_to",
+              "value": "2",
+              "type": "text",
+              "uuid": "41de8a36-bbe2-4ea2-aaab-1747a1b97021"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/tasks",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get_tasks",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": []
+        },
+        "url": {
+          "raw": "{{base_url}}/tasks",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tasks"
+          ],
+          "query": [
+            {
+              "key": "due_date",
+              "value": "2026-04-20",
+              "type": "text",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "marked_tasks",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "is_completed",
+              "value": "1",
+              "type": "text",
+              "uuid": "e1a09301-2aa4-4803-8bdd-f3638e943a97"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/tasks/2?_method=PUT",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tasks",
+            "2"
+          ],
+          "query": [
+            {
+              "key": "_method",
+              "value": "PUT"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
